@@ -3141,7 +3141,14 @@ static int evaluate(struct expression *in,
 		    struct expression **out_ptr, char **error)
 {
 	int result = STATUS_OK;
-	struct expression *out = calloc(1, sizeof(struct expression));
+	struct expression *out;
+
+	if (in == NULL) {
+		*out_ptr = NULL;
+		return STATUS_OK;
+	}
+	
+	out = calloc(1, sizeof(struct expression));
 	*out_ptr = out;
 	out->type = in->type;	/* most types of expression stay the same */
 
