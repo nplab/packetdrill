@@ -4068,6 +4068,26 @@ msghdr
 	msg_expr->msg_flags	= $25;
 	msg_expr->msg_len	= $29;
 }
+| '{' MSG_NAME '(' decimal_integer ')' '=' null ','
+      MSG_IOV '(' decimal_integer ')' '=' array ','
+      MSG_CONTROL '('decimal_integer ')' '=' array ','
+	MSG_FLAGS '=' expression ',' MSG_LEN '=' expression '}' {
+	struct msghdr_expr *msg_expr = calloc(1, sizeof(struct msghdr_expr));
+	if ($4->type != EXPR_INTEGER || $4->value.num != 0) {
+		semantic_error("msg_name(N)=NULL requires N to be 0");
+	}
+	free_expression($4);
+	free_expression($7);
+	$$ = new_expression(EXPR_MSGHDR);
+	$$->value.msghdr = msg_expr;
+	/* msg_name and msg_namelen stay NULL: no destination address. */
+	msg_expr->msg_iov	= $14;
+	msg_expr->msg_iovlen	= $11;
+	msg_expr->msg_controllen= $18;
+	msg_expr->msg_control   = $21;
+	msg_expr->msg_flags	= $25;
+	msg_expr->msg_len	= $29;
+}
 ;
 
 cmsg_level
