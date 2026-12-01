@@ -2755,14 +2755,8 @@ syscall_sendmmsg(struct state *state, struct syscall_spec *syscall,
 		goto error_out;
 	list = msgvec_expression->value.list;
 	msgvec_len = expression_list_length(list);
-	if (get_size_t(get_arg(args, 2, error), &vlen, error) ||
-	    vlen != msgvec_len) {
-		if (*error == NULL)
-			asprintf(error,
-			    "vlen %zu does not match %zu-element mmsghdr array",
-			    vlen, msgvec_len);
+	if (get_size_t(get_arg(args, 2, error), &vlen, error))
 		goto error_out;
-	}
 	if (s32_arg(args, 3, &flags, error))
 		goto error_out;
 
@@ -2856,14 +2850,8 @@ syscall_recvmmsg(struct state *state, struct syscall_spec *syscall,
 		goto error_out;
 	list = msgvec_expression->value.list;
 	msgvec_len = expression_list_length(list);
-	if (get_size_t(get_arg(args, 2, error), &vlen, error) ||
-	    vlen != msgvec_len) {
-		if (*error == NULL)
-			asprintf(error,
-			    "vlen %zu does not match %zu-element mmsghdr array",
-			    vlen, msgvec_len);
+	if (get_size_t(get_arg(args, 2, error), &vlen, error))
 		goto error_out;
-	}
 	if (s32_arg(args, 3, &flags, error) || ellipsis_arg(args, 4, error))
 		goto error_out;
 
