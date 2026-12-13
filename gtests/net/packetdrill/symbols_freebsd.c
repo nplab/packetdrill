@@ -963,7 +963,9 @@ struct int_symbol platform_symbols_table[] = {
 	{ MSG_DONTWAIT,                     "MSG_DONTWAIT"                    },
 	{ MSG_EOF,                          "MSG_EOF"                         },
 	{ MSG_NBIO,                         "MSG_NBIO"                        },
+#ifdef MSG_COMPAT
 	{ MSG_COMPAT,                       "MSG_COMPAT"                      },
+#endif
 	{ MSG_NOSIGNAL,                     "MSG_NOSIGNAL"                    },
 
 	/* /usr/include/sys/filio.h */
