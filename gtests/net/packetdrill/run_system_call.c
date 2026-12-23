@@ -747,7 +747,7 @@ static int check_sockaddr(struct expression *sockaddr_expr, struct sockaddr *liv
 						ntohs(script_sockaddr->sin6_port), ntohs(live_sockaddr->sin6_port));
 					return STATUS_ERR;
 				}
-				if (live_sockaddr->sin6_addr.s6_addr != script_sockaddr->sin6_addr.s6_addr) {
+				if (!IN6_ARE_ADDR_EQUAL(&live_sockaddr->sin6_addr, &script_sockaddr->sin6_addr)) {
 					char expected_addr[INET6_ADDRSTRLEN];
 					char live_addr[INET6_ADDRSTRLEN];
 					inet_ntop(AF_INET6, &script_sockaddr->sin6_addr, expected_addr, INET6_ADDRSTRLEN);
